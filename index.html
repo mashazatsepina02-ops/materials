@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Материалы от Мари</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #000000;
+}
+header {
+  background: linear-gradient(135deg, #8aa8ba 0%, #6f8fa4 100%);
+  padding: 20px;
+  text-align: center;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.carousel {
+  width: 90%;
+  max-width: 900px;
+  height: 180px;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+}
+.carousel img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.carousel img.active { opacity: 1; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+.card {
+  backdrop-filter: blur(14px);
+  background: rgba(138,168,186,0.18);
+  border: 1px solid rgba(138,168,186,0.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border-radius: 18px;
+  padding: 15px;
+}
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  margin-top: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #8aa8ba, #6f8fa4);
+  color: white;
+}
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #8aa8ba;
+  color: #6f8fa4;
+}
+#modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  z-index: 50;
+}
+.modal {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 18px;
+  position: relative;
+  z-index: 100;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.modal-carousel img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: none;
+}
+.modal-carousel img.active { display: block; }
+</style>
+</head>
+<body>
+<header>Материалы от Мари</header>
+
+<div class="carousel" id="mainCarousel">
+  <img src="images/1.png" class="active" />
+  <img src="images/2.png" />
+  <img src="images/3.png" />
+  <img src="images/4.png" />
+</div>
+
+<div class="grid">
+  <div class="card">
+    <img src="images/kb2.png" />
+    <h3>Kid's box 2 New Generation</h3>
+    <p>Перенос всех компонентов пособия на ProgressMe</p>
+    <p><b>3400₽</b></p>
+    <button class="btn btn-primary" onclick="openModal(0)">Подробнее</button>
+    <button class="btn btn-secondary">Купить</button>
+  </div>
+  <div class="card">
+    <img src="images/kb3.png" />
+    <h3>Kid's box 3</h3>
+    <p>Перенос всех компонентов пособия на ProgressMe</p>
+    <p><b>2800₽</b></p>
+    <button class="btn btn-primary" onclick="openModal(1)">Подробнее</button>
+    <button class="btn btn-secondary">Купить</button>
+  </div>
+  <div class="card">
+    <img src="images/vf.png" />
+    <h3>Virtual Friends</h3>
+    <p>Интерактивная книга с заданиями на ProgressMe</p>
+    <p><b>300₽</b></p>
+    <button class="btn btn-primary" onclick="openModal(2)">Подробнее</button>
+    <button class="btn btn-secondary">Купить</button>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">×</span>
+    <div class="modal-carousel" id="modalCarousel"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <p id="modalPrice" style="font-size:20px;font-weight:bold"></p>
+    <button class="btn btn-primary">Купить</button>
+  </div>
+</div>
+
+<script>
+const mainCarouselImages = document.querySelectorAll('#mainCarousel img');
+let mainIndex = 0;
+setInterval(() => {
+  mainCarouselImages[mainIndex].classList.remove('active');
+  mainIndex = (mainIndex + 1) % mainCarouselImages.length;
+  mainCarouselImages[mainIndex].classList.add('active');
+}, 3000);
+
+const products = [
+  {
+    title: "Kid's box 2 New Generation",
+    desc: "Kid's Box New Generation — перенос всех компонентов пособия.",
+    price: "3400₽",
+    gallery: ["images/kb2.png"]
+  },
+  {
+    title: "Kid's box 3",
+    desc: "Kid's Box — курс общего английского языка.",
+    price: "2800₽",
+    gallery: ["images/kb3.png"]
+  },
+  {
+    title: "Virtual Friends",
+    desc: "Интерактивная книга Virtual Friends.",
+    price: "300₽",
+    gallery: ["images/vf.png"]
+  }
+];
+
+let modalInterval;
+
+function openModal(i) {
+  const modal = document.getElementById('modal');
+  const c = document.getElementById('modalCarousel');
+  modal.style.display = 'flex';
+
+  c.innerHTML = '';
+  products[i].gallery.forEach((src, idx) => {
+    const img = document.createElement('img');
+    img.src = src;
+    if(idx === 0) img.classList.add('active');
+    c.appendChild(img);
+  });
+
+  document.getElementById('modalTitle').textContent = products[i].title;
+  document.getElementById('modalDesc').textContent = products[i].desc;
+  document.getElementById('modalPrice').textContent = products[i].price;
+
+  clearInterval(modalInterval);
+  let idx = 0;
+  modalInterval = setInterval(() => {
+    const imgs = c.querySelectorAll('img');
+    if(imgs.length <= 1) return;
+    imgs[idx].classList.remove('active');
+    idx = (idx + 1) % imgs.length;
+    imgs[idx].classList.add('active');
+  }, 2500);
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+  clearInterval(modalInterval);
+}
+</script>
+</body>
+</html>
